@@ -30,7 +30,7 @@ jobs:
       
     - name: Pack NuGet packages
       run: |
-        dotnet pack GitTracker/GitTracker.csproj -c Release --no-build --include-symbols -o nupkgs
+        dotnet pack GitTracker.csproj -c Release --no-build --include-symbols -o nupkgs
         
     - name: NuGet Login
       id: login
