@@ -112,5 +112,35 @@ namespace GitTracker.Tests
             _mockFileSystem.Verify(x => x.File.Delete(filePath), Times.Never);
             Assert.True(result);
         }
+
+        [Fact]
+        public void Test_ContentContractResolver_Options_WriteIndented_Is_True()
+        {
+            var resolver = _serviceProvider.GetService<ContentContractResolver>();
+
+            Assert.True(resolver.Options.WriteIndented);
+        }
+
+        [Fact]
+        public async Task Test_UpsertFiles_Writes_Indented_Json()
+        {
+            // Arrange
+            string capturedJson = null;
+            _mockFileSystem
+                .Setup(x => x.Directory.Exists(It.IsAny<string>()))
+                .Returns(true);
+            _mockFileSystem
+                .Setup(x => x.File.WriteAllText(It.IsAny<string>(), It.IsAny<string>()))
+                .Callback<string, string>((_, content) => capturedJson = content);
+
+            // Act
+            bool result = await _fileProvider.UpsertFiles(_blogPost);
+
+            // Assert
+            Assert.True(result);
+            Assert.NotNull(capturedJson);
+            Assert.Contains(Environment.NewLine, capturedJson);
+            Assert.Contains("  ", capturedJson);
+        }
     }
 }

@@ -25,6 +25,7 @@ namespace GitTracker.Serializer
 
             Options = new JsonSerializerOptions
             {
+                WriteIndented = true,
                 TypeInfoResolver = new DefaultJsonTypeInfoResolver
                 {
                     Modifiers = { ModifyTypeInfo }
