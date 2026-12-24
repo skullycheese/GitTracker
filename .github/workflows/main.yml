@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   build:
-
+  
+    environment: production
     runs-on: ubuntu-latest
 
     steps:
