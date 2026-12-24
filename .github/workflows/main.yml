@@ -23,7 +23,7 @@ jobs:
       run: dotnet restore GitTracker.sln
       
     - name: Build Solution
-      run: dotnet build GitTracker.sln  
+      run: dotnet build GitTracker.sln -c Release --no-restore
       
     - name: Test Solution
       run: dotnet test GitTracker.sln
